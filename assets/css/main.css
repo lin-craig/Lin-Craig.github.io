@@ -1,5 +1,5 @@
 @font-face { font-family: Allura; src: url("/assets/fonts/allura-latin.woff") format("woff"); font-style: normal; font-weight: 400; font-display: swap; }
-:root { --background: #f4f0eb; --surface: #fffdf9; --text: #2d2724; --muted: #746a64; --accent-rgb: 75, 108, 150; --accent: rgb(var(--accent-rgb)); --accent-dark: #314d72; --border: #ddd3cb; --shadow: 0 18px 48px rgba(70, 45, 34, 0.09); --glass-fill: rgba(255, 253, 249, 0.68); --glass-fill-strong: rgba(255, 253, 249, 0.82); --glass-border: rgba(255, 255, 255, 0.64); --glass-shadow: 0 24px 68px rgba(35, 28, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.78); --radius-surface: 24px; --radius-control: 14px; --control-height: 40px; --content-width: 1120px; --profile-width: clamp(230px, 24vw, 310px); /* Page layout tokens documented in DESIGN.md. */ --page-gutter: 1rem; --section-gap: clamp(5rem, 17vh, 11rem); --footer-gap: clamp(3.5rem, 6.2vw, 5.5rem); --column-gap: clamp(2.5rem, 4.6vw, 4rem); --card-padding: clamp(1.6rem, 4vw, 3.25rem); --page-end-gap: clamp(2rem, 5vw, 4rem); --serif: Georgia, "Times New Roman", serif; --signature: Allura, "Snell Roundhand", "Segoe Script", cursive; }
+:root { --background: #f4f0eb; --surface: #fffdf9; --text: #2d2724; --muted: #746a64; --accent-rgb: 75, 108, 150; --accent: rgb(var(--accent-rgb)); --accent-dark: #314d72; --border: #ddd3cb; --shadow: 0 18px 48px rgba(70, 45, 34, 0.09); --glass-fill: rgba(255, 253, 249, 0.68); --glass-fill-strong: rgba(255, 253, 249, 0.82); --glass-border: rgba(255, 255, 255, 0.64); --glass-divider: rgba(255, 255, 255, 0.86); --glass-shadow: 0 24px 68px rgba(35, 28, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.78); --radius-surface: 24px; --radius-control: 14px; --control-height: 40px; --content-width: 1120px; --profile-width: clamp(230px, 24vw, 310px); /* Page layout tokens documented in DESIGN.md. */ --page-gutter: 1rem; --section-gap: clamp(5rem, 17vh, 11rem); --footer-gap: clamp(3.5rem, 6.2vw, 5.5rem); --column-gap: clamp(2.5rem, 4.6vw, 4rem); --card-padding: clamp(1.6rem, 4vw, 3.25rem); --paired-heading-height: clamp(8.5rem, 12vw, 10rem); --page-end-gap: clamp(2rem, 5vw, 4rem); --serif: Georgia, "Times New Roman", serif; --signature: Allura, "Snell Roundhand", "Segoe Script", cursive; }
 
 * { box-sizing: border-box; }
 
@@ -53,11 +53,13 @@ a:focus-visible, .email-reveal:focus-visible { outline: 3px solid rgba(var(--acc
 
 .profile-details { padding: 1.25rem; border-radius: var(--radius-surface); }
 
-.profile h2 { margin: 0 0 0.35rem; padding: 0; border: 0; font-size: 1.65rem; line-height: 1.15; }
+.profile h2 { margin: 0 0 0.35rem; padding: 0; border: 0; color: var(--accent-dark); font-family: var(--signature); font-size: clamp(3.2rem, 12vw, 4.25rem); font-weight: 400; line-height: 0.98; letter-spacing: 0; }
 
-.profile-bio { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+.profile-bio { margin: 0; }
 
-.profile-links { margin: 1.25rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--border); list-style: none; }
+.profile-bio, .home-research { color: #554c47; line-height: 1.5; }
+
+.profile-links { margin: 0.75rem 0 0; padding: 0; list-style: none; }
 
 .profile-links li + li { margin-top: 0.4rem; }
 
@@ -79,7 +81,11 @@ a:focus-visible, .email-reveal:focus-visible { outline: 3px solid rgba(var(--acc
 
 .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { border: 1px solid var(--glass-border); background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 48%), var(--glass-fill); box-shadow: var(--glass-shadow); backdrop-filter: blur(30px) saturate(165%); -webkit-backdrop-filter: blur(30px) saturate(165%); }
 
-.page-header { margin-bottom: 1.6rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
+.page-header { margin-bottom: 1.6rem; padding-bottom: 0.9rem; }
+
+.profile-header { padding-bottom: 0.75rem; }
+
+.profile-header, .page-header { border-bottom: 1px solid var(--glass-divider); box-shadow: 0 1px 0 rgba(79, 71, 64, 0.12); }
 
 .page-header h1 { font-size: clamp(1.9rem, 3.5vw, 2.45rem); letter-spacing: -0.025em; }
 
@@ -127,7 +133,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .home-affiliation { margin: 0.65rem 0 0; font-size: clamp(1rem, 1.7vw, 1.22rem); font-weight: 650; line-height: 1.45; }
 
-.home-research { margin: 0.48rem 0 0; color: #554c47; line-height: 1.5; }
+.home-research { margin: 0.48rem 0 0; }
 
 .home-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.55rem; margin-top: clamp(1.25rem, 2.8vw, 2rem); }
 
@@ -166,7 +172,9 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 .updates-list time { color: var(--accent-dark); font-size: 0.84rem; font-weight: 700; }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { background: var(--glass-fill-strong); } }
-@media (min-width: 861px) { .profile h2 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); } }
+@media (min-width: 861px) { .profile h2 { font-size: clamp(2.8rem, 4.6vw, 4.5rem); }
+  .profile-details, .content-card { padding-block-start: 0; }
+  .profile-header, .page-header { display: grid; align-content: center; min-block-size: var(--paired-heading-height); padding-block: 0.875rem; } }
 @media (max-width: 860px) { :root { --section-gap: clamp(1.5rem, 5vw, 2.25rem); --footer-gap: clamp(1.875rem, 8vw, 2.5rem); }
   .header-inner { height: auto; padding: 8px 12px; gap: 1rem; }
   .header-inner nav { width: 100%; }
@@ -175,8 +183,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
   .site-shell { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
   .profile { position: static; display: grid; min-height: clamp(8.25rem, 33vw, 12rem); }
   .profile-details { display: grid; align-content: center; padding: 0.85rem 1.25rem; }
-  .profile h2 { font-size: clamp(1.35rem, 4.5vw, 1.65rem); }
-  .profile-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.5rem 0 0; padding: 0; border: 0; }
+  .profile-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.5rem 0 0; }
   .profile-links li + li { margin-top: 0; } }
 @media (max-width: 700px) { .header-inner { flex-direction: column; align-items: stretch; gap: 0.18rem; padding: 8px; }
   .site-name { align-self: flex-start; margin: 0.15rem 0.45rem; }
@@ -202,4 +209,5 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
   .nav-list a, .profile-links :is(a, button), .home-actions > :is(.home-contact, .home-jump) { transition: none; }
   .home-actions > :is(.home-contact, .home-jump):active { transform: none; } }
 @media (prefers-reduced-transparency: reduce) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { background: rgba(255, 253, 249, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; } }
-@media (prefers-contrast: more) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { border-color: rgba(45, 39, 36, 0.52); background: rgba(255, 253, 249, 0.96); } }
+@media (prefers-contrast: more) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { border-color: rgba(45, 39, 36, 0.52); background: rgba(255, 253, 249, 0.96); }
+  .profile-header, .page-header { border-color: var(--muted); } }
