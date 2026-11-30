@@ -5,16 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Personal academic website of Yan (Craig) Lin, focusing on wireless communications, networked systems, and intelligent resource allocation.">
     <title>Craig Lin</title>
-    <link rel="icon" href="/images/favicon.ico">
-    <link rel="stylesheet" href="/assets/css/main.css?v=20261130-portrait-card">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=20261130-brand">
+    <meta name="theme-color" content="#101923">
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261130-brand">
     <script src="/assets/js/email-reveal.js?v=20261130-contact-copy" defer></script>
   </head>
-  <body class="photo-background home-page">
+  <body class="home-page">
     <a class="skip-link" href="#content">Skip to content</a>
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="site-name" href="/" aria-label="Craig Lin home">CL<span class="site-name-dot">.</span></a>
+        <a class="site-name" href="/" aria-label="Craig Lin home">
+          <img src="/images/favicon.svg?v=20261130-brand" width="32" height="32" alt="">
+          Craig Lin
+        </a>
         <nav aria-label="Main navigation">
           <ul class="nav-list">
 
@@ -43,39 +47,34 @@
       </div>
     </header>
 
-    <main class="site-shell">
-      <aside class="profile" aria-label="Profile">
+    <main class="site-shell" id="content" tabindex="-1">
 
-  <div class="profile-portrait">
+      <section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-copy">
+    <h1 id="home-title">Craig Lin</h1>
+    <p class="home-affiliation">Incoming PhD Student · University of Sydney</p>
+    <p class="home-research">Wireless Communications · Networked Systems</p>
+    <div class="home-actions">
+      <button type="button" class="email-reveal" aria-label="Show email address">Email</button>
+      <a class="home-jump" href="#updates">Updates</a>
+    </div>
+  </div>
+  <div class="home-hero-art">
     <img
-      class="profile-photo"
       src="/images/craig-lin-portrait-black-shirt.png"
       alt="Portrait of Craig Lin"
       width="640"
       height="800"
+      fetchpriority="high"
     >
   </div>
+</section>
 
-  <div class="profile-details">
-    <h2>Craig Lin</h2>
-    <p class="profile-bio">Wireless Communications · Networked Systems</p>
-    <ul class="profile-links">
-      <li>
-        <button type="button" class="email-reveal" aria-label="Show email address">
-          <span aria-hidden="true">✉</span> Email
-        </button>
-      </li>
-    </ul>
-  </div>
-</aside>
-
-      <article class="content-card" id="content">
-        <header class="page-header">
-  <h1>About</h1>
-</header>
-
-<div class="page-content">
-  <p>Starting in January 2027, I will pursue a PhD in the <a href="https://www.sydney.edu.au/engineering/schools/school-of-electrical-and-computer-engineering.html">School of Electrical and Computer Engineering</a> at the <span class="school-reference"><a class="school-identity" href="https://www.sydney.edu.au/"><span class="school-crest school-crest--usyd"><img src="/images/institutions/usyd.svg" alt="" width="233" height="80" /></span><span>University of Sydney</span></a>.</span></p>
+<div class="home-overview">
+  <article class="home-panel" aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <div class="page-content">
+      <p>Starting in January 2027, I will pursue a PhD in the <a href="https://www.sydney.edu.au/engineering/schools/school-of-electrical-and-computer-engineering.html">School of Electrical and Computer Engineering</a> at the <span class="school-reference"><a class="school-identity" href="https://www.sydney.edu.au/"><span class="school-crest school-crest--usyd"><img src="/images/institutions/usyd.svg" alt="" width="233" height="80" /></span><span>University of Sydney</span></a>.</span></p>
 
 <p>I graduated from <a class="school-identity" href="https://www.nju.edu.cn/"><span class="school-crest"><img src="/images/institutions/nju-crest.svg" alt="" width="268" height="336" /></span><span>Nanjing University</span></a> in July 2026 with a B.Eng. in Telecommunications Engineering, ranking <strong>1st out of 60</strong> with a final GPA of <strong>4.54/5.00 (90.8/100)</strong>.</p>
 
@@ -83,19 +82,42 @@
 
 <p>I was named an <strong>Outstanding Graduate of Nanjing University</strong> and received the <strong>Joyce M. Kuok Special Award</strong>. My other honors include the Outstanding Student Award, Outstanding Student Leader Award, and Outstanding Volunteer Service Award.</p>
 
-<h2 id="updates">Updates</h2>
+    </div>
+  </article>
+  <section class="home-panel" aria-labelledby="updates">
+    <h2 id="updates">Updates</h2>
+    <ol class="updates-list" role="list">
 
-<ol class="updates-timeline">
-  <li><time datetime="2027-01">January 2027</time><span>PhD Student at the University of Sydney (USYD).</span></li>
-  <li><time datetime="2026-07">July 2026</time><span>Graduated from Nanjing University with a B.Eng. in Telecommunications Engineering.</span></li>
-  <li><time datetime="2026-06">June 2026</time><span>Completed my undergraduate thesis defense.</span></li>
-  <li><time datetime="2025-10">October 2025</time><span>Completed my visit as a visiting student with the WANDS Group at the Hong Kong University of Science and Technology.</span></li>
-  <li><time datetime="2025-05">May 2025</time><span>Completed exchange study at the National University of Singapore.</span></li>
-</ol>
+      <li>
+        <time datetime="2027-01">January 2027</time>
+        <span>PhD Student at the University of Sydney (USYD).</span>
+      </li>
 
+      <li>
+        <time datetime="2026-07">July 2026</time>
+        <span>Graduated from Nanjing University with a B.Eng. in Telecommunications Engineering.</span>
+      </li>
+
+      <li>
+        <time datetime="2026-06">June 2026</time>
+        <span>Completed my undergraduate thesis defense.</span>
+      </li>
+
+      <li>
+        <time datetime="2025-10">October 2025</time>
+        <span>Completed my visit as a visiting student with the WANDS Group at the Hong Kong University of Science and Technology.</span>
+      </li>
+
+      <li>
+        <time datetime="2025-05">May 2025</time>
+        <span>Completed exchange study at the National University of Singapore.</span>
+      </li>
+
+    </ol>
+  </section>
 </div>
 
-      </article>
+
     </main>
 
     <footer class="site-footer">
