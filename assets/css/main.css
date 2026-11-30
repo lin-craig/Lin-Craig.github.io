@@ -46,23 +46,25 @@ a:focus-visible, .email-reveal:focus-visible, .email-copy:focus-visible { outlin
 
 .site-shell { width: min(calc(100% - 2rem), var(--content-width)); margin: clamp(5rem, 17vh, 11rem) auto 0; display: grid; grid-template-columns: var(--profile-width) minmax(0, 1fr); gap: var(--shell-gap); align-items: start; }
 
-.profile { --portrait-overlap: 1.75rem; position: sticky; top: 100px; isolation: isolate; }
+.profile { position: sticky; top: 100px; isolation: isolate; }
 
-.profile-portrait { position: relative; z-index: 1; height: 15rem; overflow: hidden; margin: 0 -0.75rem calc(-1 * var(--portrait-overlap)); pointer-events: none; }
+.home-page .profile { --portrait-height: clamp(10.5rem, 18vw, 14rem); overflow: hidden; border: 1px solid var(--glass-border); border-radius: var(--radius-surface); background-image: linear-gradient(180deg, rgba(177, 192, 205, 0.87), rgba(221, 228, 233, 0.9) calc(var(--portrait-height) * 0.58), rgba(253, 249, 243, 0.94) var(--portrait-height)); box-shadow: var(--glass-shadow); backdrop-filter: blur(24px) saturate(135%); -webkit-backdrop-filter: blur(24px) saturate(135%); }
 
-.profile-portrait::before { position: absolute; z-index: 0; inset: 19% 12% 10% 19%; border-radius: 48% 52% 32% 34% / 54% 55% 33% 34%; background: linear-gradient(155deg, rgba(157, 138, 116, 0.4), rgba(198, 178, 146, 0.28) 65%, rgba(225, 208, 179, 0.06)); content: ""; }
+.profile-portrait { height: var(--portrait-height); overflow: hidden; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
 
-.profile-photo { position: relative; z-index: 1; display: block; width: 100%; /* Keep the face at its previous scale while cropping the lower 9.5%. */ height: 110.5263%; object-fit: contain; object-position: center top; -webkit-mask-image: linear-gradient(#000 76%, transparent 90.5%); mask-image: linear-gradient(#000 76%, transparent 90.5%); }
+.profile-photo { display: block; width: auto; height: 150%; margin: 0.75rem auto 0; }
 
 .profile-details { padding: 1.25rem; border-radius: var(--radius-surface); }
 
-.home-page .profile-details { padding: calc(var(--portrait-overlap) + 0.65rem) 1.25rem 1.15rem; }
+.home-page .profile-details { padding: 0.55rem 1.25rem 1rem; }
 
 .profile h2 { margin: 0 0 0.35rem; padding: 0; border: 0; font-family: var(--serif); font-size: 1.65rem; line-height: 1.15; }
 
 .profile-bio { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
 
 .profile-links { margin: 1.25rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--border); list-style: none; }
+
+.home-page .profile-links { margin-top: 0.75rem; padding-top: 0.35rem; }
 
 .profile-links li + li { margin-top: 0.4rem; }
 
@@ -92,7 +94,7 @@ a:focus-visible, .email-reveal:focus-visible, .email-copy:focus-visible { outlin
 
 .content-card { min-width: 0; min-height: clamp(16rem, 40vh, 24rem); padding: clamp(1.6rem, 4vw, 3.25rem); border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); box-shadow: var(--shadow); }
 
-.photo-background .profile-details, .photo-background .content-card { border: 1px solid var(--glass-border); background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 48%), var(--glass-fill); box-shadow: var(--glass-shadow); backdrop-filter: blur(30px) saturate(165%); -webkit-backdrop-filter: blur(30px) saturate(165%); }
+.photo-background:not(.home-page) .profile-details, .photo-background .content-card { border: 1px solid var(--glass-border); background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 48%), var(--glass-fill); box-shadow: var(--glass-shadow); backdrop-filter: blur(30px) saturate(165%); -webkit-backdrop-filter: blur(30px) saturate(165%); }
 
 .page-header { margin-bottom: 1.6rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
 
@@ -146,21 +148,18 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .photo-background .site-footer p { display: inline-block; padding: 0.55rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.48); border-radius: var(--radius-control); background: rgba(255, 253, 249, 0.52); box-shadow: 0 8px 26px rgba(35, 28, 24, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.72); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .photo-background .site-footer p { background: var(--glass-fill-strong); } }
-@media (min-width: 861px) { .home-page .profile { margin-top: -1.75rem; }
-  .home-page .profile-portrait { height: clamp(15rem, 24.4vw, 19rem); margin-inline: -1.2rem; }
-  .profile h2 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header-inner, .photo-background:not(.home-page) .profile-details, .photo-background .content-card, .photo-background .site-footer p { background: var(--glass-fill-strong); }
+  .home-page .profile { background-color: var(--surface); } }
+@media (min-width: 861px) { .profile h2 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); } }
 @media (max-width: 860px) { .header-inner { height: auto; padding: 8px; flex-direction: column; align-items: flex-start; gap: 0; }
   .site-name { display: none; }
   .header-inner nav { width: 100%; }
   .nav-list { flex-wrap: wrap; justify-content: center; column-gap: 0.15rem; row-gap: 0.1rem; }
   .nav-list a { min-height: 44px; padding: 0 0.62rem; white-space: nowrap; }
   .site-shell { margin-top: clamp(1.5rem, 5vw, 2.25rem); grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .profile { --profile-row-height: clamp(8.25rem, 33vw, 12rem); position: static; display: grid; min-height: var(--profile-row-height); }
-  .home-page .profile { --portrait-column: clamp(6.4rem, 28vw, 10.5rem); grid-template-columns: var(--portrait-column) minmax(0, 1fr); align-items: end; }
-  .profile-portrait { grid-area: 1 / 1; height: calc(var(--profile-row-height) * 0.905); margin: 0 -0.4rem 0; }
+  .profile { position: static; display: grid; min-height: clamp(8.25rem, 33vw, 12rem); }
+  .home-page .profile { --portrait-height: clamp(9.25rem, 42vw, 11.5rem); }
   .profile-details { display: grid; align-content: center; padding: 0.85rem 1.25rem; }
-  .home-page .profile-details { grid-area: 1 / 1 / 2 / -1; min-height: clamp(7rem, 25vw, 9.2rem); padding: 0.85rem 0.85rem 0.85rem calc(var(--portrait-column) + 0.45rem); }
   .profile h2 { font-size: clamp(1.35rem, 4.5vw, 1.65rem); }
   .profile-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.5rem 0 0; padding: 0; border: 0; }
   .profile-links li + li { margin-top: 0; }
@@ -178,5 +177,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
   .nav-list a { width: 100%; text-align: center; white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }
   .nav-list a, .profile-links :is(a, button) { transition: none; } }
-@media (prefers-reduced-transparency: reduce) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .photo-background .site-footer p { background: rgba(255, 253, 249, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; } }
-@media (prefers-contrast: more) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .photo-background .site-footer p { border-color: rgba(45, 39, 36, 0.52); background: rgba(255, 253, 249, 0.96); } }
+@media (prefers-reduced-transparency: reduce) { .header-inner, .photo-background:not(.home-page) .profile-details, .photo-background .content-card, .photo-background .site-footer p { background: rgba(255, 253, 249, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .home-page .profile { background-color: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-contrast: more) { .header-inner, .photo-background:not(.home-page) .profile-details, .photo-background .content-card, .photo-background .site-footer p { border-color: rgba(45, 39, 36, 0.52); background: rgba(255, 253, 249, 0.96); }
+  .home-page .profile { border-color: rgba(45, 39, 36, 0.52); background-color: var(--surface); } }
