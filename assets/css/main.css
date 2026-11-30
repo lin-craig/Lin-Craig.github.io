@@ -131,9 +131,9 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .home-page .site-shell { display: block; margin-top: clamp(1.5rem, 3.5vw, 3rem); }
 
-.home-hero, .home-overview { overflow: hidden; border: 1px solid var(--glass-border); border-radius: var(--radius-surface); box-shadow: var(--glass-shadow); backdrop-filter: blur(30px) saturate(150%); -webkit-backdrop-filter: blur(30px) saturate(150%); }
+.home-hero, .home-overview { overflow: hidden; border: 1px solid var(--glass-border); border-radius: var(--radius-surface); box-shadow: 0 18px 48px rgba(35, 28, 24, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.76); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
 
-.home-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); min-height: clamp(25rem, 40vw, 29.5rem); background-image: linear-gradient(112deg, rgba(255, 253, 249, 0.87) 25%, rgba(248, 246, 241, 0.82) 50%, rgba(213, 224, 233, 0.78)); }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); min-height: clamp(25rem, 40vw, 29.5rem); background-image: linear-gradient(112deg, var(--glass-fill) 24%, rgba(248, 246, 241, 0.59) 53%, rgba(213, 224, 233, 0.46)); }
 
 .home-hero-copy { z-index: 1; align-self: center; padding: clamp(1.6rem, 5.4vw, 4.2rem); }
 
@@ -159,11 +159,11 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .home-actions .email-details { flex-basis: 100%; min-width: 0; }
 
-.home-hero-art { position: relative; overflow: hidden; background: radial-gradient(ellipse at 55% 44%, rgba(149, 175, 200, 0.31), transparent 70%); }
+.home-hero-art { position: relative; overflow: hidden; background: radial-gradient(ellipse at 55% 44%, rgba(149, 175, 200, 0.19), transparent 70%); }
 
 .home-hero-art img { position: absolute; top: clamp(1rem, 3.35vw, 2.5rem); left: 50%; display: block; width: min(100%, 28.5rem); height: auto; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 55%, transparent 66%); mask-image: linear-gradient(#000 55%, transparent 66%); }
 
-.home-overview { display: grid; grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(1.25rem, 3vw, 2.4rem); padding: clamp(1.4rem, 3.4vw, 2.65rem); background-image: linear-gradient(135deg, rgba(255, 253, 249, 0.84), rgba(255, 253, 249, 0.7)); }
+.home-overview { display: grid; grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(1.25rem, 3vw, 2.4rem); padding: clamp(1.4rem, 3.4vw, 2.65rem); background-image: linear-gradient(135deg, var(--glass-fill), rgba(255, 253, 249, 0.56)); }
 
 .home-panel { min-width: 0; }
 
@@ -200,8 +200,8 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 @media (max-width: 700px) { .header-inner { flex-direction: column; align-items: stretch; gap: 0.18rem; padding: 8px; }
   .site-name { align-self: flex-start; margin: 0.15rem 0.45rem; }
   .nav-list { justify-content: center; }
-  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; background-image: linear-gradient(180deg, rgba(212, 225, 236, 0.86), rgba(255, 253, 249, 0.88) 62%); }
-  .home-hero-art { grid-row: 1; height: clamp(11rem, 50vw, 17rem); background: radial-gradient(ellipse at 50% 35%, rgba(149, 175, 200, 0.24), transparent 72%); -webkit-mask-image: linear-gradient(#000 87%, transparent); mask-image: linear-gradient(#000 87%, transparent); }
+  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; background-image: linear-gradient(180deg, rgba(212, 225, 236, 0.53), var(--glass-fill) 64%); }
+  .home-hero-art { grid-row: 1; height: clamp(11rem, 50vw, 17rem); background: radial-gradient(ellipse at 50% 35%, rgba(149, 175, 200, 0.16), transparent 72%); -webkit-mask-image: linear-gradient(#000 87%, transparent); mask-image: linear-gradient(#000 87%, transparent); }
   .home-hero-art img { top: 0.9rem; width: clamp(12rem, 64%, 19.5rem); }
   .home-hero-copy { padding: 0.2rem clamp(1.2rem, 5.5vw, 2.4rem) 1.55rem; }
   .home-hero h1 { font-size: clamp(3.6rem, 12vw, 5.7rem); }
