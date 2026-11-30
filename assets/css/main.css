@@ -141,7 +141,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .home-affiliation { margin: 0.65rem 0 0; font-size: clamp(1rem, 1.7vw, 1.22rem); font-weight: 650; line-height: 1.45; }
 
-.home-research { margin: 0.48rem 0 0; color: var(--muted); line-height: 1.5; }
+.home-research { margin: 0.48rem 0 0; color: #554c47; line-height: 1.5; }
 
 .home-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.55rem; margin-top: clamp(1.25rem, 2.8vw, 2rem); }
 
@@ -173,7 +173,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .updates-list { margin: 0; padding: 0; list-style: none; }
 
-.updates-list li { display: grid; gap: 0.18rem; padding: 0.72rem 0; color: var(--muted); line-height: 1.5; }
+.updates-list li { display: grid; gap: 0.18rem; padding: 0.72rem 0; color: #554c47; line-height: 1.5; }
 
 .updates-list li:first-child { padding-top: 0; }
 
