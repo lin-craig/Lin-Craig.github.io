@@ -170,10 +170,12 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
   .profile-links > li > :is(a, button), .profile-links .email-details { font-size: 0.82rem; }
   .nav-label-full { display: none; }
   .nav-label-short { display: inline; }
-  .nav-list a { padding: 0 0.34rem; font-size: 0.82rem; line-height: 1.25; }
+  .nav-list a { padding: 0 0.15rem; font-size: 0.82rem; line-height: 1.25; }
   .school-reference { white-space: nowrap; }
   .updates-timeline li { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; }
   body.photo-background::before { background-position: 58% center; } }
+@media (max-width: 370px) { .nav-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav-list a { width: 100%; text-align: center; white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }
   .nav-list a, .profile-links :is(a, button) { transition: none; } }
 @media (prefers-reduced-transparency: reduce) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .photo-background .site-footer p { background: rgba(255, 253, 249, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; } }
