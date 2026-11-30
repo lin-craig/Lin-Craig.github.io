@@ -1,11 +1,11 @@
 @font-face { font-family: Allura; src: url("/assets/fonts/allura-latin.woff") format("woff"); font-style: normal; font-weight: 400; font-display: swap; }
-:root { --background: #f4f0eb; --surface: #fffdf9; --text: #2d2724; --muted: #746a64; --accent-rgb: 75, 108, 150; --accent: rgb(var(--accent-rgb)); --accent-dark: #314d72; --border: #ddd3cb; --shadow: 0 18px 48px rgba(70, 45, 34, 0.09); --glass-fill: rgba(255, 253, 249, 0.68); --glass-fill-strong: rgba(255, 253, 249, 0.82); --glass-border: rgba(255, 255, 255, 0.64); --glass-shadow: 0 24px 68px rgba(35, 28, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.78); --radius-surface: 24px; --radius-control: 14px; --control-height: 40px; --content-width: 1120px; --profile-width: clamp(230px, 24vw, 310px); /* Page layout tokens documented in DESIGN.md. */ --page-gutter: 1rem; --header-gap: clamp(5rem, 17vh, 11rem); --section-gap: clamp(3.5rem, 6.2vw, 5.5rem); --column-gap: clamp(2.5rem, 4.6vw, 4rem); --card-padding: clamp(1.6rem, 4vw, 3.25rem); --page-end-gap: clamp(2rem, 5vw, 4rem); --serif: Georgia, "Times New Roman", serif; --sans: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif; --system-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --signature: Allura, "Snell Roundhand", "Segoe Script", cursive; }
+:root { --background: #f4f0eb; --surface: #fffdf9; --text: #2d2724; --muted: #746a64; --accent-rgb: 75, 108, 150; --accent: rgb(var(--accent-rgb)); --accent-dark: #314d72; --border: #ddd3cb; --shadow: 0 18px 48px rgba(70, 45, 34, 0.09); --glass-fill: rgba(255, 253, 249, 0.68); --glass-fill-strong: rgba(255, 253, 249, 0.82); --glass-border: rgba(255, 255, 255, 0.64); --glass-shadow: 0 24px 68px rgba(35, 28, 24, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.78); --radius-surface: 24px; --radius-control: 14px; --control-height: 40px; --content-width: 1120px; --profile-width: clamp(230px, 24vw, 310px); /* Page layout tokens documented in DESIGN.md. */ --page-gutter: 1rem; --section-gap: clamp(5rem, 17vh, 11rem); --footer-gap: clamp(3.5rem, 6.2vw, 5.5rem); --column-gap: clamp(2.5rem, 4.6vw, 4rem); --card-padding: clamp(1.6rem, 4vw, 3.25rem); --page-end-gap: clamp(2rem, 5vw, 4rem); --serif: Georgia, "Times New Roman", serif; --signature: Allura, "Snell Roundhand", "Segoe Script", cursive; }
 
 * { box-sizing: border-box; }
 
 html { color-scheme: light; scroll-behavior: smooth; scrollbar-gutter: stable; }
 
-body { margin: 0; color: var(--text); background: radial-gradient(circle at 12% 0%, rgba(var(--accent-rgb), 0.08), transparent 30rem), var(--background); font-family: var(--sans); font-size: 16px; line-height: 1.72; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--text); background: radial-gradient(circle at 12% 0%, rgba(var(--accent-rgb), 0.08), transparent 30rem), var(--background); font-family: var(--serif); font-size: 16px; line-height: 1.72; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
 
 body.photo-background { position: relative; isolation: isolate; background: var(--background); }
 
@@ -47,13 +47,13 @@ a:focus-visible, .email-reveal:focus-visible { outline: 3px solid rgba(var(--acc
 
 .nav-list a:focus-visible { border-radius: var(--radius-control); }
 
-.site-shell { margin-top: var(--header-gap); display: grid; grid-template-columns: var(--profile-width) minmax(0, 1fr); gap: var(--column-gap); align-items: start; }
+.site-shell { margin-top: var(--section-gap); display: grid; grid-template-columns: var(--profile-width) minmax(0, 1fr); gap: var(--column-gap); align-items: start; }
 
 .profile { position: sticky; top: 100px; isolation: isolate; }
 
 .profile-details { padding: 1.25rem; border-radius: var(--radius-surface); }
 
-.profile h2 { margin: 0 0 0.35rem; padding: 0; border: 0; font-family: var(--serif); font-size: 1.65rem; line-height: 1.15; }
+.profile h2 { margin: 0 0 0.35rem; padding: 0; border: 0; font-size: 1.65rem; line-height: 1.15; }
 
 .profile-bio { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
 
@@ -73,7 +73,7 @@ a:focus-visible, .email-reveal:focus-visible { outline: 3px solid rgba(var(--acc
 
 .profile-links > li > .email-address { display: inline; color: var(--accent-dark); text-decoration: underline; }
 
-.profile-links > li > :is(a, button) > span { display: inline-grid; width: 1.5rem; height: 1.5rem; place-items: center; border: 1px solid rgba(255, 255, 255, 0.72); border-radius: 50%; background: rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72); color: var(--accent-dark); font-family: var(--sans); font-size: 0.7rem; font-weight: 800; }
+.profile-links > li > :is(a, button) > span { display: inline-grid; width: 1.5rem; height: 1.5rem; place-items: center; border: 1px solid rgba(255, 255, 255, 0.72); border-radius: 50%; background: rgba(255, 255, 255, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72); color: var(--accent-dark); font-size: 0.7rem; font-weight: 800; }
 
 .content-card { min-width: 0; min-height: clamp(16rem, 40vh, 24rem); padding: var(--card-padding); border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); box-shadow: var(--shadow); }
 
@@ -93,10 +93,6 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .page-content > :first-child { margin-top: 0; }
 
-.page-content { font-family: var(--sans); }
-
-.page-header h1, .page-content h2, .page-content h3 { font-family: var(--serif); }
-
 .page-content p { margin: 0 0 1.25rem; }
 
 .school-identity { display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; vertical-align: middle; }
@@ -115,7 +111,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .page-content strong { color: #201b18; }
 
-.site-footer { margin-top: var(--section-gap); padding-bottom: var(--page-end-gap); color: #554c47; font-size: 0.8rem; }
+.site-footer { margin-top: var(--footer-gap); padding-bottom: var(--page-end-gap); color: #554c47; font-size: 0.8rem; }
 
 .site-footer p { margin: 0; }
 
@@ -135,19 +131,17 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .home-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.55rem; margin-top: clamp(1.25rem, 2.8vw, 2rem); }
 
-.home-actions > :is(.email-reveal, .home-jump) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.32rem 1.05rem; border: 1px solid var(--border); border-radius: 0.7rem; font-size: 0.91rem; font-weight: 700; line-height: 1.35; text-decoration: none; transition: background-color 160ms ease, transform 90ms ease-out; }
+.home-actions > :is(.home-contact, .home-jump) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.32rem 1.05rem; border: 1px solid var(--border); border-radius: 0.7rem; font-size: 0.91rem; font-weight: 700; line-height: 1.35; text-decoration: none; transition: background-color 160ms ease, transform 90ms ease-out; }
 
-.home-actions > .email-reveal { background-color: var(--accent-dark); color: #fff; }
+.home-actions > .home-contact { background-color: var(--accent-dark); color: #fff; }
 
-.home-actions > .email-reveal:hover { background-color: var(--accent); }
+.home-actions > .home-contact:hover { background-color: var(--accent); }
 
 .home-jump { background-color: rgba(255, 253, 249, 0.65); color: var(--accent-dark); }
 
 .home-jump:hover { background-color: var(--surface); color: var(--accent-dark); }
 
-.home-actions > :is(.email-reveal, .home-jump):active { transform: scale(0.97); }
-
-.home-actions .email-address { flex-basis: 100%; min-width: 0; }
+.home-actions > :is(.home-contact, .home-jump):active { transform: scale(0.97); }
 
 .home-hero-art { position: relative; overflow: hidden; background: radial-gradient(ellipse at 55% 44%, rgba(149, 175, 200, 0.19), transparent 70%); }
 
@@ -157,7 +151,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 .home-panel { min-width: 0; }
 
-.home-panel h2 { margin: 0 0 1rem; padding-bottom: 0.7rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--system-sans); letter-spacing: -0.035em; scroll-margin-top: 9rem; }
+.home-panel h2 { margin: 0 0 1rem; padding-bottom: 0.7rem; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; scroll-margin-top: 9rem; }
 
 .home-panel .page-content { color: var(--text); font-size: 1rem; }
 
@@ -173,7 +167,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { background: var(--glass-fill-strong); } }
 @media (min-width: 861px) { .profile h2 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); } }
-@media (max-width: 860px) { :root { --header-gap: clamp(1.5rem, 5vw, 2.25rem); --section-gap: clamp(1.875rem, 8vw, 2.5rem); }
+@media (max-width: 860px) { :root { --section-gap: clamp(1.5rem, 5vw, 2.25rem); --footer-gap: clamp(1.875rem, 8vw, 2.5rem); }
   .header-inner { height: auto; padding: 8px 12px; gap: 1rem; }
   .header-inner nav { width: 100%; }
   .nav-list { flex-wrap: wrap; justify-content: flex-end; column-gap: 0.15rem; row-gap: 0.1rem; }
@@ -205,7 +199,7 @@ h3 { margin: 1.7rem 0 0.5rem; font-size: 1.15rem; }
 @media (max-width: 370px) { .nav-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nav-list a { width: 100%; text-align: center; white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }
-  .nav-list a, .profile-links :is(a, button), .home-actions > :is(.email-reveal, .home-jump) { transition: none; }
-  .home-actions > :is(.email-reveal, .home-jump):active { transform: none; } }
+  .nav-list a, .profile-links :is(a, button), .home-actions > :is(.home-contact, .home-jump) { transition: none; }
+  .home-actions > :is(.home-contact, .home-jump):active { transform: none; } }
 @media (prefers-reduced-transparency: reduce) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { background: rgba(255, 253, 249, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @media (prefers-contrast: more) { .header-inner, .photo-background .profile-details, .photo-background .content-card, .home-hero, .home-overview { border-color: rgba(45, 39, 36, 0.52); background: rgba(255, 253, 249, 0.96); } }
